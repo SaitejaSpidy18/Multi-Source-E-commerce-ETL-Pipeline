@@ -1,0 +1,34 @@
+name: 'ecommerce_dbt'
+version: '1.0.0'
+config-version: 2
+
+# This must match the profile name in profiles.yml
+profile: 'default'
+
+# Project paths
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Directories that `dbt clean` will remove
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  ecommerce_dbt:
+    +schema: public
+    +materialized: table
+
+    dim_users:
+      +materialized: table
+
+    dim_products:
+      +materialized: table
+
+    fct_orders:
+      +materialized: incremental
+      +unique_key: order_id
